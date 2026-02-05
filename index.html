@@ -1,0 +1,386 @@
+<!-- 
+  HOW TO HOST THIS ON GITHUB PAGES (STEP-BY-STEP):
+  
+  1. PREPARE YOUR FILES: 
+     Rename this file to "index.html" (GitHub looks for this name by default).
+     Put your profile picture and video thumbnails in the same folder as this file.
+  
+  2. CREATE A REPOSITORY: 
+     Go to GitHub.com, click the "+" icon, and select "New repository". 
+     Name it (e.g., "portfolio") and set it to "Public".
+  
+  3. UPLOAD YOUR CONTENT: 
+     In your new repository, click "uploading an existing file". 
+     Drag and drop "index.html" and all your image files into the browser. 
+     Click "Commit changes".
+  
+  4. SET UP IMAGE PATHS: 
+     Once uploaded, check the names of your images. If your headshot is named "me.jpg",
+     find the line in this code labeled "REPLACE THIS PATH" for the profile image 
+     and change the src to: src="./me.jpg"
+  
+  5. ENABLE HOSTING: 
+     Go to "Settings" (top tab) > "Pages" (left sidebar).
+     Under "Branch", select "main" (or "master") and folder "/(root)". 
+     Click "Save".
+  
+  6. VIEW YOUR SITE: 
+     GitHub will give you a link (usually https://yourusername.github.io/portfolio/). 
+     It might take 1-2 minutes to go live!
+-->
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Moses | Your Favourite Movie Guy KE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020202;
+            color: white;
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #22d3ee, #a855f7, #fb7185);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="selection:bg-cyan-500/40">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-8">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-black tracking-tighter flex items-center gap-3 cursor-pointer group" onclick="window.scrollTo(0,0)">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-purple-500 to-rose-500 p-[1px] group-hover:rotate-6 transition-transform">
+                    <div class="w-full h-full bg-black rounded-xl flex items-center justify-center">
+                        <i data-lucide="video" class="w-5 h-5 text-white"></i>
+                    </div>
+                </div>
+                <span class="hidden sm:block uppercase tracking-tighter">MARK <span class="text-cyan-400">MOSES</span></span>
+            </div>
+
+            <div class="hidden md:flex space-x-10 items-center">
+                <a href="#about" class="text-[10px] uppercase tracking-[0.25em] font-black text-white/40 hover:text-cyan-400 transition-all">About</a>
+                <a href="#analytics" class="text-[10px] uppercase tracking-[0.25em] font-black text-white/40 hover:text-cyan-400 transition-all">Analytics</a>
+                <a href="#skills" class="text-[10px] uppercase tracking-[0.25em] font-black text-white/40 hover:text-cyan-400 transition-all">Skills</a>
+                <a href="#contact" class="text-[10px] uppercase tracking-[0.25em] font-black text-white/40 hover:text-cyan-400 transition-all">Contact</a>
+                <div class="flex items-center gap-4 border-l border-white/10 pl-6">
+                    <a href="https://wa.me/254740194980" target="_blank" class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg hover:bg-emerald-500 hover:text-white transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@mark_moses_" target="_blank" class="p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-all">
+                        <i data-lucide="play" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <button class="md:hidden p-2 text-white/50" onclick="toggleMenu()"><i data-lucide="menu"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 z-[60] bg-black p-10 hidden flex-col justify-center">
+        <button onclick="toggleMenu()" class="absolute top-10 right-10 p-2 text-white/50 hover:text-white"><i data-lucide="x" class="w-10 h-10"></i></button>
+        <div class="flex flex-col gap-10">
+            <a href="#about" onclick="toggleMenu()" class="text-6xl font-black tracking-tighter hover:text-cyan-400 transition-colors uppercase">About</a>
+            <a href="#analytics" onclick="toggleMenu()" class="text-6xl font-black tracking-tighter hover:text-cyan-400 transition-colors uppercase">Analytics</a>
+            <a href="#skills" onclick="toggleMenu()" class="text-6xl font-black tracking-tighter hover:text-cyan-400 transition-colors uppercase">Skills</a>
+            <a href="#contact" onclick="toggleMenu()" class="text-6xl font-black tracking-tighter hover:text-cyan-400 transition-colors uppercase">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-40 pb-20 md:pt-60 md:pb-40 px-6 overflow-hidden flex flex-col items-center text-center">
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-cyan-500/5 rounded-full blur-[120px] -z-10 animate-blob"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-purple-500/5 rounded-full blur-[100px] -z-10 animate-blob" style="animation-delay: 2s;"></div>
+        
+        <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-[0.3em] mb-12 text-cyan-400">
+            <i data-lucide="sparkles" class="w-3 h-3"></i>
+            Social Media Architect
+        </div>
+        
+        <h1 class="text-5xl md:text-[8rem] font-black leading-[0.85] tracking-tighter mb-10 max-w-6xl uppercase">
+            Your Favourite <br />
+            <span class="text-gradient">Movie Guy KE</span><span class="text-cyan-400">.</span>
+        </h1>
+        
+        <div class="max-w-2xl glass-card p-8 rounded-[2.5rem]">
+            <p class="text-lg md:text-xl text-white/80 leading-relaxed font-medium italic">
+                "A data-informed Social Media Manager with a background as a high-growth content creator. Expert in short-form video strategy, high-retention scripting, and community architecture."
+            </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 mt-12">
+            <a href="#contact" class="px-12 py-6 bg-white text-black rounded-3xl font-black text-lg hover:bg-cyan-400 transition-all flex items-center justify-center gap-2 group shadow-xl">
+                Collaborate Now <i data-lucide="chevron-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+            <a href="https://wa.me/254740194980" target="_blank" class="px-12 py-6 bg-white/5 border border-white/10 text-white rounded-3xl font-black text-lg hover:bg-white/10 transition-all flex items-center justify-center gap-3">
+                <i data-lucide="message-circle" class="text-emerald-400"></i> WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="relative group">
+                    <div class="absolute -inset-4 bg-gradient-to-tr from-cyan-500 to-purple-500 rounded-[3rem] blur-2xl opacity-20"></div>
+                    <div class="relative aspect-[4/5] bg-white/5 border border-white/10 rounded-[3rem] overflow-hidden">
+                        <!-- REPLACE THIS PATH with your image name once uploaded, e.g., src="./mark.jpg" -->
+                        <img id="profileImage" src="/workspaces/SMMPortfolio/passport.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-sm font-black uppercase tracking-[0.5em] text-cyan-400 mb-6">About Me</h2>
+                    <h3 class="text-5xl md:text-7xl font-black tracking-tighter mb-8 leading-none uppercase">The Journey<br>So Far.</h3>
+                    <p class="text-xl md:text-2xl text-white font-medium leading-relaxed mb-6">
+                        I believe that every frame tells a story. Three months ago, I started with 0 followers and a passion for film. Today, I’ve built a community of 1.9K+ movie lovers and generated over 16K likes.
+                    </p>
+                    <p class="text-lg text-white/50 leading-relaxed font-medium mb-12">
+                        My growth is fueled by a 'community-first' mindset, resulting in engagement rates that outperform industry averages. Whether I'm breaking down the latest Korean thriller or predicting the 2026 box office, I focus on making the viewer feel like they’re part of the conversation.
+                    </p>
+                    <div class="grid grid-cols-2 gap-10 pt-12 border-t border-white/5">
+                        <div><p class="text-4xl font-black text-cyan-400 tracking-tighter">1.9K+</p><p class="text-[10px] uppercase tracking-widest font-black text-white/30 mt-1">Community</p></div>
+                        <div><p class="text-4xl font-black text-purple-400 tracking-tighter">16K+</p><p class="text-[10px] uppercase tracking-widest font-black text-white/30 mt-1">Total Likes</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Dashboard -->
+    <section id="analytics" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20">
+                <h2 class="text-sm font-black uppercase tracking-[0.5em] text-cyan-400 mb-6">Real-Time Growth</h2>
+                <h3 class="text-4xl md:text-6xl font-black tracking-tighter uppercase">Performance Data.</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="p-8 rounded-[2.5rem] border border-white/5 bg-white/[0.02]">
+                    <p class="text-[10px] uppercase tracking-widest font-black text-white/40 mb-4">Post Views</p>
+                    <div class="flex items-end justify-between">
+                        <p class="text-5xl font-black tracking-tight">10K</p>
+                        <div class="text-xs font-bold text-rose-400">-32.8%</div>
+                    </div>
+                </div>
+                <div class="p-8 rounded-[2.5rem] border border-cyan-500/20 bg-cyan-500/10 shadow-[0_0_30px_rgba(34,211,238,0.1)]">
+                    <p class="text-[10px] uppercase tracking-widest font-black text-white/40 mb-4">Profile Views</p>
+                    <div class="flex items-end justify-between">
+                        <p class="text-5xl font-black text-cyan-400 tracking-tight">255</p>
+                        <div class="text-xs font-bold text-emerald-400 flex items-center gap-1">
+                            <i data-lucide="arrow-up-right" class="w-3 h-3"></i> +114.3%
+                        </div>
+                    </div>
+                </div>
+                <div class="p-8 rounded-[2.5rem] border border-white/5 bg-white/[0.02]">
+                    <p class="text-[10px] uppercase tracking-widest font-black text-white/40 mb-4">Likes</p>
+                    <div class="flex items-end justify-between">
+                        <p class="text-5xl font-black tracking-tight">506</p>
+                        <div class="text-xs font-bold text-rose-400">-32.9%</div>
+                    </div>
+                </div>
+                <div class="p-8 rounded-[2.5rem] border border-white/5 bg-white/[0.02]">
+                    <p class="text-[10px] uppercase tracking-widest font-black text-white/40 mb-4">Comments</p>
+                    <div class="flex items-end justify-between">
+                        <p class="text-5xl font-black tracking-tight">12</p>
+                        <div class="text-xs font-bold text-rose-400">-60%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-8 bg-cyan-400 text-black rounded-[2rem] flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-black rounded-xl flex items-center justify-center text-cyan-400 shadow-xl"><i data-lucide="trending-up"></i></div>
+                    <p class="text-xl font-black tracking-tight">Profile views surged by 114.3% this week.</p>
+                </div>
+                <p class="text-[10px] font-black uppercase tracking-widest bg-black/10 px-4 py-2 rounded-full italic">Audit: Jan 28 - Feb 3</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Posts -->
+    <section id="content" class="py-32 px-6 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
+                <h3 class="text-5xl md:text-7xl font-black tracking-tighter leading-none uppercase">Top<br>Posts.</h3>
+                <p class="text-white/40 font-bold uppercase tracking-widest text-xs">Verified Views (Viral Performance)</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Video 1 -->
+                <div class="group relative aspect-[9/16] bg-white/5 border border-white/10 rounded-[3rem] overflow-hidden flex flex-col justify-end hover:border-cyan-400/50 transition-all duration-500">
+                    <!-- REPLACE THIS PATH with your image name, e.g., src="./thumb1.jpg" -->
+                    <img id="vidThumb1" src="/workspaces/SMMPortfolio/nairoberry.png" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    
+                    <div class="absolute top-8 left-8"><div class="px-3 py-1 rounded-full bg-cyan-400 text-black text-[10px] font-black uppercase tracking-widest">Viral</div></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-90 group-hover:via-black/50"></div>
+                    <div class="relative z-10 p-8">
+                        <div class="flex items-center gap-2 text-cyan-400 mb-3"><i data-lucide="bar-chart-3" class="w-5 h-5"></i><span class="text-lg font-black tracking-tight">119.6k Views</span></div>
+                        <h4 class="text-2xl font-black leading-tight group-hover:text-cyan-400 transition-colors">Nairobbery ni mjengo 👀😂😂</h4>
+                        <a href="https://www.tiktok.com/@mark_moses_" target="_blank" class="mt-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full border border-white/10 transition-all">Watch on TikTok <i data-lucide="external-link" class="w-3 h-3"></i></a>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="group relative aspect-[9/16] bg-white/5 border border-white/10 rounded-[3rem] overflow-hidden flex flex-col justify-end hover:border-cyan-400/50 transition-all duration-500">
+                    <!-- REPLACE THIS PATH with your image name, e.g., src="./thumb2.jpg" -->
+                    <img id="vidThumb2" src="/workspaces/SMMPortfolio/dem.png" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    
+                    <div class="absolute top-8 left-8"><div class="px-3 py-1 rounded-full bg-cyan-400 text-black text-[10px] font-black uppercase tracking-widest">Retention</div></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-90 group-hover:via-black/50"></div>
+                    <div class="relative z-10 p-8">
+                        <div class="flex items-center gap-2 text-cyan-400 mb-3"><i data-lucide="bar-chart-3" class="w-5 h-5"></i><span class="text-lg font-black tracking-tight">22.9k Views</span></div>
+                        <h4 class="text-2xl font-black leading-tight group-hover:text-cyan-400 transition-colors">@MultiverseKE: It takes time...</h4>
+                        <a href="https://www.tiktok.com/@mark_moses_" target="_blank" class="mt-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full border border-white/10 transition-all">Watch on TikTok <i data-lucide="external-link" class="w-3 h-3"></i></a>
+                    </div>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="group relative aspect-[9/16] bg-white/5 border border-white/10 rounded-[3rem] overflow-hidden flex flex-col justify-end hover:border-cyan-400/50 transition-all duration-500">
+                    <!-- REPLACE THIS PATH with your image name, e.g., src="./thumb3.jpg" -->
+                    <img id="vidThumb3" src="/workspaces/SMMPortfolio/thumb3.png" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    
+                    <div class="absolute top-8 left-8"><div class="px-3 py-1 rounded-full bg-cyan-400 text-black text-[10px] font-black uppercase tracking-widest">Explosive</div></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-90 group-hover:via-black/50"></div>
+                    <div class="relative z-10 p-8">
+                        <div class="flex items-center gap-2 text-cyan-400 mb-3"><i data-lucide="bar-chart-3" class="w-5 h-5"></i><span class="text-lg font-black tracking-tight">126.5k Views</span></div>
+                        <h4 class="text-2xl font-black leading-tight group-hover:text-cyan-400 transition-colors">Brooo...this should f@ckng stop!!!!!!</h4>
+                        <a href="https://www.tiktok.com/@mark_moses_" target="_blank" class="mt-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full border border-white/10 transition-all">Watch on TikTok <i data-lucide="external-link" class="w-3 h-3"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-24">
+                <h2 class="text-sm font-black uppercase tracking-[0.5em] text-cyan-400 mb-6">Expertise</h2>
+                <h3 class="text-5xl md:text-7xl font-black tracking-tighter uppercase">Skills.</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="p-10 rounded-[3rem] bg-white/[0.02] border border-white/5 hover:border-cyan-500/30 transition-all group">
+                    <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-8 group-hover:bg-cyan-400/10 transition-all"><i data-lucide="target" class="text-cyan-400"></i></div>
+                    <h4 class="text-xl font-black mb-4 uppercase">Content Pillar Dev</h4>
+                    <p class="text-white/40 leading-relaxed text-sm">Identifying core themes (Education, Entertainment, Community) that drive consistent growth.</p>
+                </div>
+                <div class="p-10 rounded-[3rem] bg-white/[0.02] border border-white/5 hover:border-cyan-500/30 transition-all group">
+                    <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-8 group-hover:bg-purple-400/10 transition-all"><i data-lucide="edit-3" class="text-purple-400"></i></div>
+                    <h4 class="text-xl font-black mb-4 uppercase">Narrative Scripting</h4>
+                    <p class="text-white/40 leading-relaxed text-sm">Expertise in storytelling designed to maximize watch time and trigger algorithms.</p>
+                </div>
+                <div class="p-10 rounded-[3rem] bg-white/[0.02] border border-white/5 hover:border-cyan-500/30 transition-all group">
+                    <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-8 group-hover:bg-yellow-400/10 transition-all"><i data-lucide="zap" class="text-yellow-400"></i></div>
+                    <h4 class="text-xl font-black mb-4 uppercase">Trend-Jacking</h4>
+                    <p class="text-white/40 leading-relaxed text-sm">Content creation based on real-time social listening to capture organic reach.</p>
+                </div>
+                <div class="p-10 rounded-[3rem] bg-white/[0.02] border border-white/5 hover:border-cyan-500/30 transition-all group">
+                    <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-8 group-hover:bg-emerald-400/10 transition-all"><i data-lucide="message-circle" class="text-emerald-400"></i></div>
+                    <h4 class="text-xl font-black mb-4 uppercase">Engagement Architecture</h4>
+                    <p class="text-white/40 leading-relaxed text-sm">Implementing strategies to increase interactions rather than just simple likes.</p>
+                </div>
+                <div class="p-10 rounded-[3rem] bg-white/[0.02] border border-white/5 hover:border-cyan-500/30 transition-all group">
+                    <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-8 group-hover:bg-rose-400/10 transition-all"><i data-lucide="layers" class="text-rose-400"></i></div>
+                    <h4 class="text-xl font-black mb-4 uppercase">Funnel Optimization</h4>
+                    <p class="text-white/40 leading-relaxed text-sm">Ensuring content is technically optimized for audience psychology.</p>
+                </div>
+                <div class="p-10 rounded-[3rem] bg-white/[0.02] border border-white/5 hover:border-cyan-500/30 transition-all group">
+                    <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-8 group-hover:bg-blue-400/10 transition-all"><i data-lucide="camera" class="text-blue-400"></i></div>
+                    <h4 class="text-xl font-black mb-4 uppercase">Video Production</h4>
+                    <p class="text-white/40 leading-relaxed text-sm">Proficient in CapCut with a focus on high-energy pacing and trend-specific audio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-40 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-gradient-to-b from-white/[0.05] to-transparent border border-white/10 rounded-[4rem] p-10 md:p-24 text-center relative overflow-hidden shadow-2xl">
+                <div class="absolute -top-40 -right-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px]"></div>
+                <h2 class="text-5xl md:text-8xl font-black tracking-tighter mb-8 leading-none uppercase">Contact<br><span class="text-gradient italic lowercase">Me On</span></h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                    <a href="mailto:markmoses246@gmail.com" class="p-8 bg-white/5 rounded-[2rem] border border-white/5 hover:border-white/20 transition-all group">
+                        <i data-lucide="mail" class="mx-auto mb-4 text-cyan-400 group-hover:scale-110 transition-transform"></i>
+                        <p class="text-[10px] uppercase font-black text-white/30 tracking-widest mb-1">Email</p>
+                        <p class="font-bold text-sm truncate">markmoses246@gmail.com</p>
+                    </a>
+                    <a href="tel:0740194980" class="p-8 bg-white/5 rounded-[2rem] border border-white/5 hover:border-white/20 transition-all group">
+                        <i data-lucide="phone" class="mx-auto mb-4 text-purple-400 group-hover:scale-110 transition-transform"></i>
+                        <p class="text-[10px] uppercase font-black text-white/30 tracking-widest mb-1">Call</p>
+                        <p class="font-bold text-sm">0740194980</p>
+                    </a>
+                    <a href="https://wa.me/254740194980" target="_blank" class="p-8 bg-white/5 rounded-[2rem] border border-white/5 hover:border-white/20 transition-all group">
+                        <i data-lucide="message-circle" class="mx-auto mb-4 text-emerald-400 group-hover:scale-110 transition-transform"></i>
+                        <p class="text-[10px] uppercase font-black text-white/30 tracking-widest mb-1">WhatsApp</p>
+                        <p class="font-bold text-sm">0740194980</p>
+                    </a>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <a href="https://wa.me/254740194980" target="_blank" class="px-12 py-6 bg-cyan-400 text-black rounded-[2rem] font-black text-xl hover:bg-white transition-all shadow-2xl shadow-cyan-400/30 flex items-center justify-center gap-3 text-center">
+                        Send Inquiry <i data-lucide="send" class="w-5 h-5"></i>
+                    </a>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/mark_more_says" target="_blank" class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 hover:text-rose-400 transition-all"><i data-lucide="instagram"></i></a>
+                        <a href="https://www.tiktok.com/@mark_moses_" target="_blank" class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 hover:text-cyan-400 transition-all"><i data-lucide="video" class="w-6 h-6"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center border-t border-white/5 opacity-50">
+        <p class="text-[10px] font-black uppercase tracking-[0.4em]">&copy; 2026 MARK MOSES — YOUR FAVOURITE MOVIE GUY KE</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (nav) {
+                if (window.scrollY > 50) {
+                    nav.classList.add('bg-black/80', 'backdrop-blur-xl', 'border-b', 'border-white/5', 'py-4');
+                    nav.classList.remove('py-8');
+                } else {
+                    nav.classList.remove('bg-black/80', 'backdrop-blur-xl', 'border-b', 'border-white/5', 'py-4');
+                    nav.classList.add('py-8');
+                }
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            if (menu) {
+                menu.classList.toggle('hidden');
+                menu.classList.toggle('flex');
+            }
+        }
+    </script>
+</body>
+</html>
